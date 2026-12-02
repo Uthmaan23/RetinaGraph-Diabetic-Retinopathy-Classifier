@@ -357,13 +357,12 @@ public class MainFrame extends JFrame {
             lblWekaLargestNetwork.setText("Largest Network: " + lastLargestComponent);
             lblWekaVesselDensity.setText("Vessel Density: " + String.format("%.2f%%", lastVesselDensity * 100));
 
-            int gradeIndex = 0;
             try {
-                gradeIndex = Integer.parseInt(resultIndex);
-            } catch (Exception ex) {
-                logToConsole("Error parsing grade: " + resultIndex);
+                gradeSlider.animateToGrade(Integer.parseInt(resultIndex));
+            } catch (NumberFormatException ex) {
+                gradeSlider.reset();
+                logToConsole("Grade unavailable. Check retina_model.model and restart the application.");
             }
-            gradeSlider.animateToGrade(gradeIndex);
         });
 
         btnClearWorkspace.addActionListener(e -> {

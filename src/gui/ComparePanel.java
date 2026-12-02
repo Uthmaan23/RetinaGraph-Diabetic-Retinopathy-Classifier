@@ -230,15 +230,14 @@ public class ComparePanel extends JPanel {
 
         if (wekaClassifier != null) {
             String resultIndex = wekaClassifier.predictDiagnosis(metrics.vascularNodes, metrics.hemorrhages, metrics.exudates, metrics.neovascularLoops, metrics.tortuosityScore, metrics.endpoints, metrics.branchPoints, metrics.largestNetwork, metrics.vesselDensity);
-            try {
-                metrics.grade = Integer.parseInt(resultIndex);
-            } catch (Exception e) {}
+            if (!"Error".equals(resultIndex)) metrics.grade = resultIndex;
         }
         return metrics;
     }
 
     class ImageMetrics {
-        int vascularNodes, hemorrhages, exudates, neovascularLoops, endpoints, branchPoints, largestNetwork, grade;
+        int vascularNodes, hemorrhages, exudates, neovascularLoops, endpoints, branchPoints, largestNetwork;
+        String grade = "Unavailable";
         double tortuosityScore, vesselDensity;
     }
     class ComparisonChartPanel extends JPanel {
