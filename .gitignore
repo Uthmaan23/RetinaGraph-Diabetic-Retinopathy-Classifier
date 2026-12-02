@@ -1,0 +1,17 @@
+*.class
+/bin/
+/out/
+/weka.jar
+*.model
+*.csv
+train_images/
+test_images/
+aptos2019-blindness-detection.zip
+
+.settings/
+.classpath
+.project
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
