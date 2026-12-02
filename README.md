@@ -1,4 +1,4 @@
-# RetinaGraph
+# RetinaGraph (Diabetic Retinopathy Classifier)
 
 RetinaGraph is a Java desktop project for exploring fundus images. It converts retinal vessel skeletons into graphs, measures vessel structure, and uses Weka to predict a diabetic retinopathy grade from 0 to 4.
 
